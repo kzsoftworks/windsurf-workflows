@@ -39,15 +39,26 @@ The AI assistant will automatically apply the rules from `.windsurf/rules/` when
 
 Access predefined workflows with slash commands:
 
-- `/0-perf-task` - Initialize a new performance improvement task
-- `/0-task` - Initialize a new task
-- `/1-discovery` - Discovery phase workflow
-- `/2-design` - Design phase workflow
-- `/3-implement` - Implementation workflow
-- `/4-clean` - Clean & refactor workflow
-- `/5-test` - Testing workflow
-- `/6-document` - Documentation workflow
-- `/status` - Check current progress
+**Task Initialization:**
+
+- `/0-task [name] [--id=task-id]` - Initialize a new task
+- `/0-perf-task [name] [--id=task-id]` - Initialize a performance optimization task
+
+**Development Phases:**
+
+- `/1-discovery [--id=task-id]` - Discovery phase workflow
+- `/2-design [--id=task-id]` - Design phase workflow
+- `/3-implement [--id=task-id]` - Implementation workflow
+- `/4-clean [--id=task-id]` - Clean & refactor workflow
+- `/5-test [--id=task-id]` - Testing workflow
+- `/6-document [--id=task-id]` - Documentation workflow
+
+**Task Management:**
+
+- `/status [--id=task-id]` - Check current progress
+- `/tasks` - List and manage all active tasks
+
+**🆕 Multi-Tasking Support:** All workflows now support the optional `--id` parameter to work on multiple tasks simultaneously. See [MULTI-TASKING.md](MULTI-TASKING.md) for details.
 
 ## 📁 What's in DevSuite
 
@@ -61,46 +72,89 @@ Development rules that guide code quality and consistency:
 
 Step-by-step workflows for common development tasks:
 
-- **Task Management**: `/0-task`, `/0-perf-task`, `/status`
+- **Task Initialization**: `/0-task`, `/0-perf-task`
 - **Development Phases**: `/1-discovery`, `/2-design`, `/3-implement`
 - **Quality Assurance**: `/4-clean`, `/5-test`, `/6-document`
-- **Performance**: `/0-perf-task`
+- **Task Management**: `/status`, `/tasks`
+
+**🆕 Multi-Tasking:** Work on multiple tasks simultaneously using the `--id` parameter!
 
 ## 🎯 Benefits of Multi-Workspace Setup
 
 1. **Consistent Code Quality**: Rules are automatically applied to your project
 2. **Standardized Workflows**: Use proven development processes
-3. **Easy Access**: All guidelines available without switching contexts
-4. **Team Alignment**: Everyone follows the same standards
-5. **Productivity**: Pre-built workflows speed up development
+3. **Multi-Tasking Support**: Work on multiple features/tasks simultaneously
+4. **Easy Access**: All guidelines available without switching contexts
+5. **Team Alignment**: Everyone follows the same standards
+6. **Productivity**: Pre-built workflows speed up development
 
 ## 💡 Tips for Effective Usage
 
 ### When Starting a New Task
 
-```
-/0-task
+```bash
+# Single task (default)
+/0-task feature-name
+
+# Multiple tasks (with ID)
+/0-task authentication --id=auth
+/0-task notifications --id=notif
 ```
 
 This initializes proper task tracking and sets up the development context.
 
 ### For Performance Issues
 
-```
-/0-perf-task
+```bash
+# Single optimization
+/0-perf-task form-lag
+
+# Multiple optimizations
+/0-perf-task api-calls --id=perf-api
+/0-perf-task rendering --id=perf-render
 ```
 
 Specialized workflow for performance optimization tasks.
 
 ### Check Progress Anytime
 
-```
-/status
+```bash
+# Check specific task
+/status --id=auth
+
+# List all tasks
+/tasks
+
+# Task summary dashboard
+/tasks summary
 ```
 
-Get current progress and next steps for your active task.
+Get current progress and next steps for your active task(s).
+
+### Working on Multiple Tasks
+
+```bash
+# Start multiple tasks
+/0-task feature-a --id=feat-a
+/0-task feature-b --id=feat-b
+
+# Work on feature A
+/discovery --id=feat-a
+/implement --id=feat-a
+
+# Switch to feature B
+/discovery --id=feat-b
+/implement --id=feat-b
+
+# Check all tasks
+/tasks list
+```
+
+See [MULTI-TASKING.md](MULTI-TASKING.md) for complete guide.
 
 ### Follow the Development Flow
+
+For each task (add `--id=[task-id]` if working on multiple tasks):
 
 1. `/1-discovery` - Understand requirements and current state
 2. `/2-design` - Plan the implementation approach
@@ -108,6 +162,17 @@ Get current progress and next steps for your active task.
 4. `/4-clean` - Refactor and optimize
 5. `/5-test` - Ensure quality and reliability
 6. `/6-document` - Update documentation
+
+Example with task ID:
+
+```bash
+/discovery --id=auth
+/design --id=auth
+/implement --id=auth
+/clean --id=auth
+/test --id=auth
+/document --id=auth
+```
 
 ## 🔧 Troubleshooting
 
@@ -130,9 +195,36 @@ Get current progress and next steps for your active task.
 
 ## 📚 Additional Resources
 
+- **[MULTI-TASKING.md](MULTI-TASKING.md)** - Complete guide to working on multiple tasks
 - Review individual rule files for specific technology guidelines
 - Check workflow files for detailed step-by-step instructions
 - Refer to `global.md` for overarching development principles
+
+## 🆕 What's New: Multi-Tasking System
+
+The workflows now support working on multiple tasks simultaneously:
+
+- **Task IDs**: Use `--id=[task-id]` to work on specific tasks
+- **Parallel Development**: Work on multiple features without losing context
+- **Task Management**: New `/tasks` command to list, switch, and archive tasks
+- **Backward Compatible**: Existing workflows work exactly as before
+
+**Quick Example:**
+
+```bash
+# Start two tasks
+/task auth-system --id=auth
+/task notification-feature --id=notif
+
+# Work on both independently
+/discovery --id=auth
+/discovery --id=notif
+
+# Check progress
+/tasks list
+```
+
+Read the [Multi-Tasking Guide](MULTI-TASKING.md) for complete documentation.
 
 ---
 

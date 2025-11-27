@@ -8,24 +8,40 @@ description: Design Workflow
 
 This workflow activates when:
 
-- User types `/design`
+- User types `/design` or `/design --id=[task-id]`
 - User asks for implementation options
 - User wants to explore different approaches
 
+## Multi-Tasking Support
+
+**Task ID Parameter (Optional):**
+
+- Use `--id=[task-id]` to work on a specific task
+- Example: `/design --id=notif`
+- Reads: `docs/development/current-task-notif.md`
+- Without `--id`: Uses default `docs/development/current-task.md`
+
 ## Prerequisites
 
-- Discovery must be complete (check `docs/development/current-task.md`)
-- If Discovery not done, suggest running `/discovery` first
+- Discovery must be complete
+- If `--id` provided: Check `docs/development/current-task-[task-id].md`
+- If no `--id`: Check `docs/development/current-task.md`
+- If Discovery not done, suggest running `/discovery [--id=[task-id]]` first
 
 ## Steps
 
-1. **Load context**
+1. **Determine task file path**
 
-   - Read `docs/development/current-task.md`
+   - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
+   - Otherwise: Use `docs/development/current-task.md` (default)
+
+2. **Load context**
+
+   - Read the determined task file
    - Review Discovery findings (current state and gaps)
    - Verify Design stage is not already complete
 
-2. **Generate design alternatives**
+3. **Generate design alternatives**
    Based on gaps identified, create 2-3 distinct approaches:
 
    ```
@@ -39,14 +55,14 @@ This workflow activates when:
    - [Key implementation point]
 
    **Pros:**
-   - ✅ [Advantage]
-   - ✅ [Advantage]
+   - [Advantage]
+   - [Advantage]
 
    **Cons:**
-   - ❌ [Disadvantage]
-   - ❌ [Disadvantage]
+   - [Disadvantage]
+   - [Disadvantage]
 
-   **Effort:** ⭐⭐⭐ (1-5 scale)
+   **Effort:** (1-5 scale)
    **Risk:** Low/Medium/High
 
    ---
@@ -60,37 +76,20 @@ This workflow activates when:
    [Same structure]
    ```
 
-3. **Provide comparison matrix**
+4. **Present options to user**
 
-   ```
-   ## COMPARISON
+   - Present the generated design alternatives
+   - Ask for user input on the options
 
-   | Aspect | Option A | Option B | Option C |
-   |--------|----------|----------|----------|
-   | Development Time | [Estimate] | [Estimate] | [Estimate] |
-   | Complexity | [Level] | [Level] | [Level] |
-   | Maintainability | [Rating] | [Rating] | [Rating] |
-   | Performance | [Rating] | [Rating] | [Rating] |
-   | Scalability | [Rating] | [Rating] | [Rating] |
-   ```
-
-4. **Ask for decision**
-   Questions to ask:
-
-   - "Which option aligns best with your priorities?"
-   - "Would you like me to elaborate on any option?"
-   - "Should we combine aspects from multiple options?"
-   - "Are there other approaches you'd like me to consider?"
-
-5. **Document decision**
+5. **Discuss and select decision**
    Once user selects an approach:
 
    - Confirm the choice
    - Ask for any modifications to the selected approach
    - Document reasons for selection
 
-6. **Update task file**
-   Update the Design Decisions section in `docs/development/current-task.md`:
+6. **Document decision**
+   Update the Design Decisions section in the task file:
 
    ```markdown
    ## Design Decisions
@@ -117,7 +116,7 @@ This workflow activates when:
    Mark Design as complete:
 
    ```markdown
-   | Design | ✅ | [Date] | Selected: [approach name] |
+   | Design | | [Date] | Selected: [approach name] |
    ```
 
 8. **Add to decision log**
@@ -147,13 +146,15 @@ This workflow activates when:
     Output:
 
     ```
-    ✅ Design Phase Complete
+    Design Phase Complete
 
     Selected approach: [Name]
 
-    I've documented the decision and created an implementation plan in `docs/development/current-task.md`.
+    I've documented the decision and created an implementation plan in the task file.
 
-    Next step: Run `/implement` to start building the solution.
+    Next step: Run `/implement [--id=[task-id]]` to start building the solution.
+
+    💡 Remember to use --id=[task-id] if working on a specific task.
 
     Would you prefer incremental implementation (with checkpoints) or continuous?
     ```

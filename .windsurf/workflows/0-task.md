@@ -8,9 +8,24 @@ description: Task Initialization Workflow
 
 This workflow activates when:
 
-- User types `/task [name]`
+- User types `/task [name]` or `/task [name] --id=[task-id]`
 - User mentions starting a new feature or task
 - User asks to initialize a new work item
+
+## Multi-Tasking Support
+
+**Task ID Parameter (Optional):**
+
+- Use `--id=[task-id]` to work on multiple tasks simultaneously
+- Example: `/task notification-system --id=notif`
+- Creates: `docs/development/current-task-notif.md`
+- Without `--id`: Uses default `docs/development/current-task.md`
+
+**Benefits:**
+
+- Work on multiple features in parallel
+- Switch between tasks without losing context
+- Keep separate tracking for different work streams
 
 ## What this workflow does
 
@@ -23,19 +38,26 @@ This workflow activates when:
 
 ## Steps
 
-1. **Check for existing task**
+1. **Determine task file path**
 
-   - Read `docs/development/current-task.md`
-   - If task exists, ask: "There's already an active task. Would you like to:
+   - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
+   - Otherwise: Use `docs/development/current-task.md` (default)
+   - Store the task file path for all subsequent steps
+
+2. **Check for existing task**
+
+   - Read the determined task file path
+   - If task exists, ask: "There's already an active task in this file. Would you like to:
      - Continue with existing task
      - Archive and start new task
      - View current task status"
+   - Note: With `--id`, you can have multiple tasks active simultaneously
 
-2. **Initialize new task**
+3. **Initialize new task**
    If creating new task:
 
    - Ask for task name if not provided
-   - Create/update `docs/development/current-task.md` with this template:
+   - Create/update the determined task file with this template:
 
    ```markdown
    # Current Task: [Task Name]
@@ -157,7 +179,7 @@ This workflow activates when:
    - [Today's date] Task Init - Created task: [name] - [reason/context]
    ```
 
-3. **Gather requirements**
+4. **Gather requirements**
    Ask the user (keep questions high-level):
 
    - "What's the main objective of this task?"
@@ -172,7 +194,7 @@ This workflow activates when:
    - Which files to modify
    - How to build it
 
-4. **Update task file**
+5. **Update task file**
    Fill in the Overview section:
 
    ```markdown
@@ -184,7 +206,7 @@ This workflow activates when:
    **Status:** 🔄 In Progress
    ```
 
-5. **Add to decision log**
+6. **Add to decision log**
 
    ```markdown
    ## Decision Log
@@ -192,20 +214,23 @@ This workflow activates when:
    - [Date] Task Init - Created task: [name] - [reason/context]
    ```
 
-6. **Confirm and suggest next step**
+7. **Confirm and suggest next step**
    Output:
 
    ```
    ✅ Task initialized: [name]
 
-   I've created `docs/development/current-task.md` to track our progress.
+   I've created `[task-file-path]` to track our progress.
+   Task ID: [task-id or 'default']
 
    Objective: [What user described]
    Success Criteria: [What user defined]
 
    Ready to analyze the codebase!
 
-   Next step: Run `/discovery` to analyze the current code and identify what needs to be built.
+   Next step: Run `/discovery [--id=[task-id]]` to analyze the current code and identify what needs to be built.
+
+   💡 Tip: Use the same --id parameter in all workflow commands to work on this specific task.
    ```
 
    **DO NOT**:
@@ -241,6 +266,29 @@ If the user starts asking technical questions or wants to see code:
   - Points to next step
 - Always suggest `/discovery` as the next command
 - Keep this phase focused on understanding WHAT to build, not HOW
+
+## Multi-Tasking Examples
+
+✅ Working on multiple tasks:
+
+```
+User: /task notification-system --id=notif
+Cascade: Creates docs/development/current-task-notif.md
+
+User: /task payment-integration --id=payment
+Cascade: Creates docs/development/current-task-payment.md
+
+// Both tasks can be worked on independently
+User: /discovery --id=notif
+User: /implement --id=payment
+```
+
+✅ Default task (backward compatible):
+
+```
+User: /task user-profile
+Cascade: Creates docs/development/current-task.md (default)
+```
 
 ## Example of what NOT to do
 

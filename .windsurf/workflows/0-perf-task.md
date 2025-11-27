@@ -8,10 +8,25 @@ description: Performance Optimization Task Initialization
 
 This workflow activates when:
 
-- User types `/perf-task [name]`
+- User types `/perf-task [name]` or `/perf-task [name] --id=[task-id]`
 - User mentions performance issues or optimization needs
 - User asks to fix lag, slowness, or inefficient rendering
 - User wants to optimize existing code performance
+
+## Multi-Tasking Support
+
+**Task ID Parameter (Optional):**
+
+- Use `--id=[task-id]` to work on multiple optimization tasks simultaneously
+- Example: `/perf-task form-lag --id=perf-form`
+- Creates: `docs/development/current-task-perf-form.md`
+- Without `--id`: Uses default `docs/development/current-task.md`
+
+**Benefits:**
+
+- Optimize multiple components in parallel
+- Track different performance issues separately
+- Keep context isolated per optimization task
 
 ## What this workflow does
 
@@ -24,19 +39,26 @@ This workflow activates when:
 
 ## Steps
 
-1. **Check for existing task**
+1. **Determine task file path**
 
-   - Read `docs/development/current-task.md`
-   - If task exists, ask: "There's already an active task. Would you like to:
+   - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
+   - Otherwise: Use `docs/development/current-task.md` (default)
+   - Store the task file path for all subsequent steps
+
+2. **Check for existing task**
+
+   - Read the determined task file path
+   - If task exists, ask: "There's already an active task in this file. Would you like to:
      - Continue with existing task
      - Archive and start new optimization task
      - View current task status"
+   - Note: With `--id`, you can have multiple optimization tasks active simultaneously
 
-2. **Initialize new performance task**
+3. **Initialize new performance task**
    If creating new task:
 
    - Ask for task name if not provided
-   - Create/update `docs/development/current-task.md` with this template:
+   - Create/update the determined task file with this template:
 
    ```markdown
    # Current Task: [Task Name] - Performance Optimization
@@ -190,7 +212,7 @@ This workflow activates when:
    - [Today's date] Perf Task Init - Created optimization task: [name] - [reason/context]
    ```
 
-3. **Gather performance requirements**
+4. **Gather performance requirements**
    Ask the user (keep questions focused on performance):
 
    - "What specific performance issues are you experiencing?"
@@ -206,7 +228,7 @@ This workflow activates when:
    - Which files to modify
    - How to fix the issues
 
-4. **Update task file**
+5. **Update task file**
    Fill in the Overview section:
 
    ```markdown
@@ -233,7 +255,7 @@ This workflow activates when:
    - [User's success criteria]
    ```
 
-5. **Add to decision log**
+6. **Add to decision log**
 
    ```markdown
    ## Decision Log
@@ -241,20 +263,23 @@ This workflow activates when:
    - [Date] Perf Task Init - Created optimization task: [name] - [performance issues context]
    ```
 
-6. **Confirm and suggest next step**
+7. **Confirm and suggest next step**
    Output:
 
    ```
    ✅ Performance optimization task initialized: [name]
 
-   I've created `docs/development/current-task.md` to track our optimization progress.
+   I've created `[task-file-path]` to track our optimization progress.
+   Task ID: [task-id or 'default']
 
    Performance Issues: [What user described]
    Expected Improvements: [What user defined]
 
    Ready to analyze the performance bottlenecks!
 
-   Next step: Run `/discovery` to analyze the current code and identify specific performance issues.
+   Next step: Run `/discovery [--id=[task-id]]` to analyze the current code and identify specific performance issues.
+
+   💡 Tip: Use the same --id parameter in all workflow commands to work on this specific optimization task.
    ```
 
    **DO NOT**:
@@ -290,6 +315,29 @@ If the user starts asking technical questions or wants to see code:
   - Points to next step
 - Always suggest `/discovery` as the next command
 - Keep this phase focused on understanding WHAT to optimize, not HOW
+
+## Multi-Tasking Examples
+
+✅ Working on multiple performance optimizations:
+
+```
+User: /perf-task form-rendering --id=perf-form
+Cascade: Creates docs/development/current-task-perf-form.md
+
+User: /perf-task api-calls --id=perf-api
+Cascade: Creates docs/development/current-task-perf-api.md
+
+// Both optimizations can be tracked independently
+User: /discovery --id=perf-form
+User: /implement --id=perf-api
+```
+
+✅ Default task (backward compatible):
+
+```
+User: /perf-task dashboard-lag
+Cascade: Creates docs/development/current-task.md (default)
+```
 
 ## Example Usage
 

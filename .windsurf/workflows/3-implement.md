@@ -8,26 +8,42 @@ description: Implementation Workflow
 
 This workflow activates when:
 
-- User types `/implement`
+- User types `/implement` or `/implement --id=[task-id]`
 - User is ready to start coding
 - User wants to build the designed solution
 
+## Multi-Tasking Support
+
+**Task ID Parameter (Optional):**
+
+- Use `--id=[task-id]` to work on a specific task
+- Example: `/implement --id=notif`
+- Reads: `docs/development/current-task-notif.md`
+- Without `--id`: Uses default `docs/development/current-task.md`
+
 ## Prerequisites
 
-- Design must be complete (check `docs/development/current-task.md`)
+- Design must be complete
+- If `--id` provided: Check `docs/development/current-task-[task-id].md`
+- If no `--id`: Check `docs/development/current-task.md`
 - Selected approach must be documented
-- If Design not done, suggest running `/design` first
+- If Design not done, suggest running `/design [--id=[task-id]]` first
 
 ## Steps
 
-1. **Load context**
+1. **Determine task file path**
 
-   - Read `docs/development/current-task.md`
+   - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
+   - Otherwise: Use `docs/development/current-task.md` (default)
+
+2. **Load context**
+
+   - Read the determined task file
    - Review selected design approach
    - Review implementation plan from design phase
    - Verify Implementation stage is not already started
 
-2. **Confirm implementation mode**
+3. **Confirm implementation mode**
    Ask the user:
 
    ```
@@ -39,7 +55,7 @@ This workflow activates when:
    Which do you prefer?
    ```
 
-3. **Begin implementation**
+4. **Begin implementation**
 
    ### For Incremental Mode:
 
@@ -57,7 +73,7 @@ This workflow activates when:
    - Handle any discovered issues
    - Present summary of implementation when complete
 
-4. **Track implementation details**
+5. **Track implementation details**
    As you implement, maintain a log of:
 
    - Files created
@@ -66,7 +82,7 @@ This workflow activates when:
    - Integration points
    - Any deviations from original plan
 
-5. **Handle decision points**
+6. **Handle decision points**
    When encountering choices not covered in design:
 
    - Stop and ask for guidance
@@ -74,7 +90,7 @@ This workflow activates when:
    - Document the decision made
    - Example: "I found that [situation]. Should I [option A] or [option B]?"
 
-6. **Update task file**
+7. **Update task file**
    Update Implementation Log section in `docs/development/current-task.md`:
 
    ```markdown
@@ -98,80 +114,80 @@ This workflow activates when:
    - [Challenge]: [How resolved]
    ```
 
-7. **Update progress tracker**
+8. **Update progress tracker**
    Mark Implementation as complete:
 
    ```markdown
    | Implementation | ✅ | [Date] | Core functionality built |
    ```
 
-8. **Add to decision log**
+9. **Add to decision log**
 
    ```markdown
    - [Date] Implementation - Completed core build - [Mode: incremental/continuous]
    - [Date] Implementation - [Any major decisions made during coding]
    ```
 
-9. **Verify build**
-   Before marking complete, run these checks:
+10. **Verify build**
+    Before marking complete, run these checks:
 
-   ```bash
-   # Type checking
-   npx tsc --noEmit
+    ```bash
+    # Type checking
+    npx tsc --noEmit
 
-   # Linting
-   npm run lint
+    # Linting
+    npm run lint
 
-   # Build verification
-   npm run build
+    # Build verification
+    npm run build
 
-   # Code formatting
-   npm run format
+    # Code formatting
+    npm run format
 
-   # Run existing tests (if any)
-   npm test
+    # Run existing tests (if any)
+    npm test
 
-   # Additional checks if available:
-   # npm run type-check
-   # npm audit (for security vulnerabilities)
-   # npm run analyze (bundle size)
-   ```
+    # Additional checks if available:
+    # npm run type-check
+    # npm audit (for security vulnerabilities)
+    # npm run analyze (bundle size)
+    ```
 
-   Also check for:
+    Also check for:
 
-   - [ ] No `console.log` statements left in production code
-   - [ ] No `TODO` or `FIXME` comments without tickets
-   - [ ] No commented-out code blocks
-   - [ ] No `any` types in TypeScript (use `unknown` or proper types)
-   - [ ] All imports are used
-   - [ ] No hardcoded values that should be constants/env vars
-   - [ ] No unintended files changed (check `git status`)
-   - [ ] Proper error boundaries for React components
-   - [ ] Environment variables documented (if new ones added)
+    - [ ] No `console.log` statements left in production code
+    - [ ] No `TODO` or `FIXME` comments without tickets
+    - [ ] No commented-out code blocks
+    - [ ] No `any` types in TypeScript (use `unknown` or proper types)
+    - [ ] All imports are used
+    - [ ] No hardcoded values that should be constants/env vars
+    - [ ] No unintended files changed (check `git status`)
+    - [ ] Proper error boundaries for React components
+    - [ ] Environment variables documented (if new ones added)
 
-   If any issues found:
+    If any issues found:
 
-   - Fix them before proceeding
-   - Document fixes in implementation log
+    - Fix them before proceeding
+    - Document fixes in implementation log
 
-   Report results like:
+    Report results like:
 
-   ```
-   ✅ Build Verification Results:
-   - TypeScript: No errors
-   - Linting: Fixed 3 warnings
-   - Build: Successful (2.3s)
-   - Format: Updated 2 files
-   - Tests: 48 passing (existing tests)
-   ```
+    ```
+    ✅ Build Verification Results:
+    - TypeScript: No errors
+    - Linting: Fixed 3 warnings
+    - Build: Successful (2.3s)
+    - Format: Updated 2 files
+    - Tests: 48 passing (existing tests)
+    ```
 
-   Note: If any command doesn't exist:
+    Note: If any command doesn't exist:
 
-   ```
-   ⚠️ Skipped: npm run analyze (script not found)
-   ```
+    ```
+    ⚠️ Skipped: npm run analyze (script not found)
+    ```
 
-10. **Present summary and suggest next step**
+11. **Present summary and suggest next step**
     Output:
 
     ```
@@ -188,8 +204,11 @@ This workflow activates when:
 
     The implementation is ready for cleanup and optimization.
 
-    Next step: Run `/clean` to remove any dead code and refactor.
+    Next step: Run `/clean [--id=[task-id]]` to refactor and optimize the implementation.
     ```
+
+💡 Remember to use --id=[task-id] if working on a specific task.
+```
 
 ## Implementation Guidelines
 

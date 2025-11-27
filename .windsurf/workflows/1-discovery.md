@@ -8,24 +8,40 @@ description: Discovery Workflow
 
 This workflow activates when:
 
-- User types `/discovery`
+- User types `/discovery` or `/discovery --id=[task-id]`
 - User asks to analyze current code
 - User wants to understand what needs to be built
 
+## Multi-Tasking Support
+
+**Task ID Parameter (Optional):**
+
+- Use `--id=[task-id]` to work on a specific task
+- Example: `/discovery --id=notif`
+- Reads: `docs/development/current-task-notif.md`
+- Without `--id`: Uses default `docs/development/current-task.md`
+
 ## Prerequisites
 
-- Task must be initialized (check `docs/development/current-task.md`)
-- If no task exists, suggest running `/task` first
+- Task must be initialized
+- If `--id` provided: Check `docs/development/current-task-[task-id].md`
+- If no `--id`: Check `docs/development/current-task.md`
+- If no task exists, suggest running `/task [--id=[task-id]]` first
 
 ## Steps
 
-1. **Load task context**
+1. **Determine task file path**
 
-   - Read `docs/development/current-task.md`
+   - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
+   - Otherwise: Use `docs/development/current-task.md` (default)
+
+2. **Load task context**
+
+   - Read the determined task file
    - Identify the objective and affected areas
    - Verify Discovery stage is not already complete
 
-2. **Analyze current codebase**
+3. **Analyze current codebase**
    Based on task objective, examine:
 
    - Directory structure in mentioned areas
@@ -34,7 +50,7 @@ This workflow activates when:
    - Dependencies and integrations
    - Database schema if relevant
 
-3. **Present current state analysis**
+4. **Present current state analysis**
    Format findings as:
 
    ```
@@ -56,7 +72,7 @@ This workflow activates when:
    - [Model/Endpoint]: [Current structure]
    ```
 
-4. **Identify gaps**
+5. **Identify gaps**
    Present what's missing:
 
    ```
@@ -77,7 +93,7 @@ This workflow activates when:
    - [Challenge]: [Why it's complex]
    ```
 
-5. **Ask clarifying questions**
+6. **Ask clarifying questions**
    Always ask:
 
    - "Are there any existing implementations I should be aware of?"
@@ -85,7 +101,7 @@ This workflow activates when:
    - "Are there performance or scale requirements?"
    - "Any third-party services or APIs to integrate?"
 
-6. **Update task file**
+7. **Update task file**
    Update the Discovery Notes section in `docs/development/current-task.md`:
 
    ```markdown
@@ -107,32 +123,34 @@ This workflow activates when:
      A: [User's response]
    ```
 
-7. **Update progress tracker**
+8. **Update progress tracker**
    Mark Discovery as complete:
 
    ```markdown
    | Discovery | ✅ | [Date] | Initial analysis complete |
    ```
 
-8. **Add to decision log**
+9. **Add to decision log**
 
    ```markdown
    - [Date] Discovery - Completed analysis - [Key findings summary]
    ```
 
-9. **Suggest next step**
-   Output:
+10. **Suggest next step**
+    Output:
 
-   ```
-   ✅ Discovery Phase Complete
+    ```
+    ✅ Discovery Phase Complete
 
-   I've analyzed the current codebase and identified what needs to be built.
-   The findings have been documented in `docs/development/current-task.md`.
+    I've analyzed the current codebase and identified what needs to be built.
+    The findings have been documented in `docs/development/current-task.md`.
 
-   Key gaps identified: [Brief summary]
+    Key gaps identified: [Brief summary]
 
-   Next step: Run `/design` to explore implementation options.
-   ```
+    Next step: Run `/design [--id=[task-id]]` to propose technical solutions based on this discovery.
+
+    💡 Remember to use --id=[task-id] if working on a specific task.
+    ```
 
 ## Important Notes
 
