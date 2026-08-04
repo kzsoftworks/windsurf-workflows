@@ -191,7 +191,7 @@ Key test scenarios covered:
 
 The feature is now tested and ready for documentation.
 
-Next step: Run `/document [--id=[task-id]]` to update project documentation.
+Next step: Run `/7-document [--id=[task-id]]` to update project documentation.
 
 💡 Remember to use --id=[task-id] if working on a specific task.
 ```

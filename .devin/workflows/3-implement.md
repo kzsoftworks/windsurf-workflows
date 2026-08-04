@@ -32,12 +32,10 @@ This workflow activates when:
 ## Steps
 
 1. **Determine task file path**
-
    - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
    - Otherwise: Use `docs/development/current-task.md` (default)
 
 2. **Load context**
-
    - Read the determined task file
    - Review selected design approach
    - Review implementation plan from design phase
@@ -58,7 +56,6 @@ This workflow activates when:
 4. **Begin implementation**
 
    ### For Incremental Mode:
-
    - Implement first component/module from plan
    - Show the code created/modified
    - Explain key decisions made
@@ -67,7 +64,6 @@ This workflow activates when:
    - Repeat for each major component
 
    ### For Continuous Mode:
-
    - Implement complete solution based on design
    - Track all changes made
    - Handle any discovered issues
@@ -75,7 +71,6 @@ This workflow activates when:
 
 5. **Track implementation details**
    As you implement, maintain a log of:
-
    - Files created
    - Files modified
    - Key functions/components added
@@ -84,7 +79,6 @@ This workflow activates when:
 
 6. **Handle decision points**
    When encountering choices not covered in design:
-
    - Stop and ask for guidance
    - Present options with trade-offs
    - Document the decision made
@@ -128,8 +122,49 @@ This workflow activates when:
    - [Date] Implementation - [Any major decisions made during coding]
    ```
 
-10. **Verify build**
-    Before marking complete, run these checks:
+10. **Pre-commit review**
+    Before running build checks, review the implementation against these standards:
+
+    ### React Best Practices
+
+    **`useEffect` — did you need it?**
+    For every `useEffect` added, verify it falls into one of these valid cases:
+    - Subscribing to an external system (WebSocket, event listener, timer)
+    - Syncing with a non-React library or DOM API
+    - NOT for: transforming data for render (use `useMemo`), responding to user events (use handlers), fetching data (use RTK Query)
+      → Ref: https://react.dev/learn/you-might-not-need-an-effect
+
+    **`useRef` — use it when:**
+    - [ ] The value must persist between renders WITHOUT causing a re-render
+    - [ ] You need to read a value inside a `useEffect` without adding it to the dependency array
+    - [ ] You need a stable reference to a callback or object across renders
+          → Ref: https://react.dev/learn/referencing-values-with-refs#best-practices-for-refs
+
+    **`useMemo` and `useCallback`**
+    - [ ] All values in `useMemo` dependency arrays are stable references (no functions that recreate on every render)
+    - [ ] Arrays/objects inside `useMemo` are not mutated — create new copies instead
+    - [ ] Debounced callbacks use `useMemo`, NOT `useCallback`
+    - [ ] `useCallback` used for event handlers passed as props to child components
+
+    **`React.memo`**
+    - [ ] If using `React.memo` with a custom comparator, does it cover all relevant props?
+    - [ ] Props passed to memoized components are stable references (otherwise memo is bypassed)
+
+    ### Hammerfall Project Standards
+
+    **Traducciones (i18n)**
+    - [ ] All user-visible text uses `t()` from `useTranslation` — no hardcoded strings in JSX
+    - [ ] New translation keys added to **both** `en.json` and `es.json`
+    - [ ] Correct namespace used — verify the key exists before creating a new one
+
+    **Theming & Colors**
+    - [ ] Colors use Chakra tokens (`mbSexyGreen`, `oceanBlue`, `N1/N2`, etc.) — no hardcoded hex values
+    - [ ] To access a color value in JS/TS logic → use `const { colors } = useTheme()` (TypeScript validates the token exists)
+    - [ ] Styles applied via Chakra props (`color`, `bg`, `p`, `m`, etc.) — not via `style={{}}`
+    - [ ] SCSS only for overrides of external libraries (e.g. `react-datepicker`) — not for component styling
+
+11. **Verify build**
+    Run these checks:
 
     ```bash
     # Type checking
@@ -154,7 +189,6 @@ This workflow activates when:
     ```
 
     Also check for:
-
     - [ ] No `console.log` statements left in production code
     - [ ] No `TODO` or `FIXME` comments without tickets
     - [ ] No commented-out code blocks
@@ -166,7 +200,6 @@ This workflow activates when:
     - [ ] Environment variables documented (if new ones added)
 
     If any issues found:
-
     - Fix them before proceeding
     - Document fixes in implementation log
 
@@ -187,7 +220,7 @@ This workflow activates when:
     ⚠️ Skipped: npm run analyze (script not found)
     ```
 
-11. **Present summary and suggest next step**
+12. **Present summary and suggest next step**
     Output:
 
     ```
@@ -204,10 +237,11 @@ This workflow activates when:
 
     The implementation is ready for cleanup and optimization.
 
-    Next step: Run `/clean [--id=[task-id]]` to refactor and optimize the implementation.
+    Next step: Run `/refine [--id=[task-id]]` to fix issues found while testing (UI, bugs, wrong behavior).
     ```
 
 💡 Remember to use --id=[task-id] if working on a specific task.
+
 ```
 
 ## Implementation Guidelines
@@ -229,3 +263,4 @@ This workflow activates when:
 - Keep the user informed of progress in incremental mode
 - If verification commands don't exist in package.json, note it and move on
 - Some projects may use different commands (e.g., `pnpm` instead of `npm`)
+```

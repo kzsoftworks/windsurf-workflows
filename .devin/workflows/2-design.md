@@ -31,18 +31,27 @@ This workflow activates when:
 ## Steps
 
 1. **Determine task file path**
-
    - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
    - Otherwise: Use `docs/development/current-task.md` (default)
 
 2. **Load context**
-
    - Read the determined task file
    - Review Discovery findings (current state and gaps)
    - Verify Design stage is not already complete
 
 3. **Generate design alternatives**
-   Based on gaps identified, create 2-3 distinct approaches:
+   Before proposing alternatives, apply these filters to guide the options:
+
+   ```
+   ## DESIGN PRINCIPLES (evaluate before proposing)
+
+   1. Minimal change first — Can this be fixed in <20 lines in 1-2 files?
+   2. Angular replication — Does Angular already have a working solution to replicate or adapt?
+   3. Risk vs. scope — Prefer surgical fixes over architectural changes for Bug Fix tasks.
+      Reserve architectural changes for Feature or Performance tasks.
+   ```
+
+   Based on gaps identified, create 2-3 distinct approaches. **Always include at least one minimal/surgical option:**
 
    ```
    ## DESIGN OPTIONS
@@ -54,16 +63,17 @@ This workflow activates when:
    - [Key implementation point]
    - [Key implementation point]
 
+   **Does it replicate Angular behavior?** Yes / No / Adapted
+   **Estimated lines changed:** ~[N]
+   **Files touched:** [N]
+   **Effort:** (1-5 scale)
+   **Risk:** Low/Medium/High
+
    **Pros:**
-   - [Advantage]
    - [Advantage]
 
    **Cons:**
    - [Disadvantage]
-   - [Disadvantage]
-
-   **Effort:** (1-5 scale)
-   **Risk:** Low/Medium/High
 
    ---
 
@@ -72,18 +82,16 @@ This workflow activates when:
 
    ---
 
-   ### Option C: [Descriptive Name]
+   ### Option C: [Descriptive Name] (if needed)
    [Same structure]
    ```
 
 4. **Present options to user**
-
    - Present the generated design alternatives
    - Ask for user input on the options
 
 5. **Discuss and select decision**
    Once user selects an approach:
-
    - Confirm the choice
    - Ask for any modifications to the selected approach
    - Document reasons for selection

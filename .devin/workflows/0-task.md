@@ -39,13 +39,11 @@ This workflow activates when:
 ## Steps
 
 1. **Determine task file path**
-
    - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
    - Otherwise: Use `docs/development/current-task.md` (default)
    - Store the task file path for all subsequent steps
 
 2. **Check for existing task**
-
    - Read the determined task file path
    - If task exists, ask: "There's already an active task in this file. Would you like to:
      - Continue with existing task
@@ -55,7 +53,6 @@ This workflow activates when:
 
 3. **Initialize new task**
    If creating new task:
-
    - Ask for task name if not provided
    - Create/update the determined task file with this template:
 
@@ -64,6 +61,7 @@ This workflow activates when:
 
    ## Overview
 
+   **Type:** 🐛 Bug Fix | ✨ Feature | 🚀 Performance
    **Objective:** [To be filled after gathering requirements]
    **Success Criteria:** [To be filled after gathering requirements]
    **Started:** [Today's date]
@@ -79,6 +77,14 @@ This workflow activates when:
    | Clean & Refactor | ⏳     | -         | -     |
    | Testing          | ⏳     | -         | -     |
    | Documentation    | ⏳     | -         | -     |
+
+   ## Angular Reference
+
+   <!-- For Bug Fix tasks: document the Angular equivalent behavior -->
+
+   **Angular File(s):** -
+   **Angular Behavior:** -
+   **React Deviation:** -
 
    ## Discovery Notes
 
@@ -123,6 +129,14 @@ This workflow activates when:
    ### Key Files Modified
 
    -
+
+   ### Failed Approaches
+
+   <!-- Document what was tried and why it was reverted -->
+
+   | Approach | Why Failed | Reverted? |
+   | -------- | ---------- | --------- |
+   | -        | -          | -         |
 
    ### Challenges Faced
 
@@ -181,14 +195,13 @@ This workflow activates when:
 
 4. **Gather requirements**
    Ask the user (keep questions high-level):
-
    - "What's the main objective of this task?"
-   - "What defines success for this feature?"
+   - "Is this a Bug Fix, Feature, or Performance task?"
+   - "What defines success for this task?"
    - "Who will use this feature?"
    - "Any important deadlines or constraints?"
 
    Do NOT ask about:
-
    - Technical implementation details
    - Specific code patterns
    - Which files to modify
@@ -200,6 +213,7 @@ This workflow activates when:
    ```markdown
    ## Overview
 
+   **Type:** [Bug Fix / Feature / Performance]
    **Objective:** [User's response]
    **Success Criteria:** [User's criteria]
    **Started:** [Today's date]
@@ -234,7 +248,6 @@ This workflow activates when:
    ```
 
    **DO NOT**:
-
    - Start coding
    - Show code examples
    - Analyze files

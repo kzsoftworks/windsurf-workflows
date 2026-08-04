@@ -49,9 +49,11 @@ Access predefined workflows with slash commands:
 - `/1-discovery [--id=task-id]` - Discovery phase workflow
 - `/2-design [--id=task-id]` - Design phase workflow
 - `/3-implement [--id=task-id]` - Implementation workflow
-- `/4-clean [--id=task-id]` - Clean & refactor workflow
-- `/5-test [--id=task-id]` - Testing workflow
-- `/6-document [--id=task-id]` - Documentation workflow
+- `/4-refine [--id=task-id]` - Iterative fix loop for issues found while testing
+- `/5-pr [--id=task-id]` - Build a concise PR description from the actual changes
+- `/6-test [--id=task-id]` - Testing workflow
+- `/7-document [--id=task-id]` - Documentation workflow
+- `/8-clean [--id=task-id]` - Clean & refactor workflow
 
 **Task Management:**
 
@@ -73,8 +75,8 @@ Development rules that guide code quality and consistency:
 Step-by-step workflows for common development tasks:
 
 - **Task Initialization**: `/0-task`, `/0-perf-task`
-- **Development Phases**: `/1-discovery`, `/2-design`, `/3-implement`
-- **Quality Assurance**: `/4-clean`, `/5-test`, `/6-document`
+- **Development Phases**: `/1-discovery`, `/2-design`, `/3-implement`, `/4-refine`, `/5-pr`
+- **Quality Assurance**: `/6-test`, `/7-document`, `/8-clean`
 - **Task Management**: `/status`, `/tasks`
 
 **🆕 Multi-Tasking:** Work on multiple tasks simultaneously using the `--id` parameter!
@@ -159,19 +161,23 @@ For each task (add `--id=[task-id]` if working on multiple tasks):
 1. `/1-discovery` - Understand requirements and current state
 2. `/2-design` - Plan the implementation approach
 3. `/3-implement` - Write the code following guidelines
-4. `/4-clean` - Refactor and optimize
-5. `/5-test` - Ensure quality and reliability
-6. `/6-document` - Update documentation
+4. `/4-refine` - Fix issues found while testing (loop, one at a time)
+5. `/5-pr` - Build a concise PR description from the actual changes
+6. `/6-test` - Ensure quality and reliability
+7. `/7-document` - Update documentation
+8. `/8-clean` - Refactor and optimize
 
 Example with task ID:
 
 ```bash
-/discovery --id=auth
-/design --id=auth
-/implement --id=auth
-/clean --id=auth
-/test --id=auth
-/document --id=auth
+/1-discovery --id=auth
+/2-design --id=auth
+/3-implement --id=auth
+/4-refine --id=auth
+/5-pr --id=auth
+/6-test --id=auth
+/7-document --id=auth
+/8-clean --id=auth
 ```
 
 ## 🔧 Troubleshooting

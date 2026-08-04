@@ -176,7 +176,7 @@ This workflow activates when:
 
     The codebase is now cleaner and more maintainable.
 
-    Next step: Run `/test [--id=[task-id]]` to ensure everything still works and add test coverage.
+    Next step: Run `/commit [--id=[task-id]]` to commit the cleaned-up work.
     ```
 
 💡 Remember to use --id=[task-id] if working on a specific task.

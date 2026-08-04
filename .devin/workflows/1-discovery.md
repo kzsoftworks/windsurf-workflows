@@ -31,46 +31,82 @@ This workflow activates when:
 ## Steps
 
 1. **Determine task file path**
-
    - If user provides `--id=[task-id]`: Use `docs/development/current-task-[task-id].md`
    - Otherwise: Use `docs/development/current-task.md` (default)
 
 2. **Load task context**
-
    - Read the determined task file
-   - Identify the objective and affected areas
+   - Identify the objective, affected areas, and **task Type** (Bug Fix / Feature / Performance)
    - Verify Discovery stage is not already complete
 
-3. **Analyze current codebase**
-   Based on task objective, examine:
+3. **Determine discovery mode based on task Type**
+   - If `Bug Fix` → follow **Bug Discovery Flow** (steps 4a)
+   - If `Feature` or `Performance` → follow **Feature Discovery Flow** (steps 4b)
 
-   - Directory structure in mentioned areas
-   - Existing components and patterns
-   - Current implementations that might be reused
-   - Dependencies and integrations
-   - Database schema if relevant
+4a. **Bug Discovery Flow**
 
-4. **Present current state analysis**
-   Format findings as:
+**Step 1 — Reproduce & locate React behavior:**
 
-   ```
-   ## CURRENT STATE ANALYSIS
+- Find the React file(s) responsible for the reported behavior
+- Identify the exact function, hook, or component where the bug manifests
 
-   ### Existing Components
-   - [Component/File]: [What it does]
-   - [Component/File]: [What it does]
+**Step 2 — Angular Reference Analysis:**
 
-   ### Relevant Patterns
-   - [Pattern name]: [Where it's used]
-   - [Pattern name]: [Where it's used]
+- Locate the Angular equivalent in `Lightning-Book-UI/src/`
+- Document: Angular file path, function name, and logic
+- Compare with the React implementation line by line
+- Identify the delta (what React does differently or is missing)
+- Update the `## Angular Reference` section in the task file:
+  ```
+  Angular File(s): [path in Lightning-Book-UI]
+  Angular Behavior: [what Angular does]
+  React Deviation: [why React behaves differently]
+  ```
 
-   ### Dependencies
-   - [Package]: [How it's relevant]
-   - [Package]: [How it's relevant]
+**Step 3 — Present findings:**
 
-   ### Database/API
-   - [Model/Endpoint]: [Current structure]
-   ```
+```
+## BUG ANALYSIS
+
+### React Implementation (Broken)
+- File: [path]
+- Function: [name]
+- Current behavior: [what it does wrong]
+
+### Angular Implementation (Working)
+- File: [path in Lightning-Book-UI]
+- Function: [name]
+- Correct behavior: [what Angular does]
+
+### Angular vs. React Delta
+- Angular: [what Angular does]
+- React: [what React currently does]
+- Root cause: [why they differ]
+```
+
+4b. **Feature Discovery Flow**
+Based on task objective, examine:
+
+- Directory structure in mentioned areas
+- Existing components and patterns
+- Current implementations that might be reused
+- Dependencies and integrations
+
+Present findings as:
+
+```
+## CURRENT STATE ANALYSIS
+
+### Existing Components
+- [Component/File]: [What it does]
+- [Component/File]: [What it does]
+
+### Relevant Patterns
+- [Pattern name]: [Where it's used]
+
+### Dependencies
+- [Package]: [How it's relevant]
+```
 
 5. **Identify gaps**
    Present what's missing:
@@ -78,16 +114,8 @@ This workflow activates when:
    ```
    ## GAP ANALYSIS
 
-   ### Components to Create
-   - [Component]: [Why needed]
-   - [Component]: [Why needed]
-
-   ### Modifications Required
-   - [File/Component]: [What needs changing]
-   - [File/Component]: [What needs changing]
-
-   ### New Integrations
-   - [Integration]: [Purpose]
+   ### Components to Create / Modify
+   - [Component]: [Why needed / What needs changing]
 
    ### Technical Challenges
    - [Challenge]: [Why it's complex]
@@ -95,7 +123,6 @@ This workflow activates when:
 
 6. **Ask clarifying questions**
    Always ask:
-
    - "Are there any existing implementations I should be aware of?"
    - "Any specific patterns or conventions to follow beyond what's in the codebase?"
    - "Are there performance or scale requirements?"
